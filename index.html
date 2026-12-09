@@ -5,8 +5,8 @@
 
   HOW TO PUBLISH
   1. Put this file in your repo root as index.html (exact name, lower case).
-  2. Optional photos: make a folder called photos and add house-1.jpg, house-2.jpg,
-     house-3.jpg, house-4.jpg. Until you do, illustrations show instead.
+  2. Photos load from the Surf Coast Rentals listing. If they ever stop loading, the page
+     tries photos/house-1.jpg to house-8.jpg in this repo, then shows illustrations.
   3. Settings > Pages > Deploy from a branch > main > / (root).
 
   HOW TO EDIT
@@ -399,7 +399,7 @@ body.dark .form-error{color:#ff9a8f}
     <div class="stay-content">
       <div class="eyebrow"><span class="line"></span> THE ACCOMMODATION</div>
       <h2>Staying at <em>Pomora.</em></h2>
-      <p class="stay-lead">A four-bedroom family house in Torquay, a short walk from White’s Beach, with a big front deck, a fenced backyard and plenty of room for the crew.</p>
+      <p class="stay-lead">A four-bedroom family house in Torquay, a short walk from White’s Beach, with a big front deck, a fenced backyard and plenty of room for the crew. The listing photos also show a pool table and a table tennis table.</p>
       <div class="amenity-grid">
         <div><span aria-hidden="true">⌂</span><strong>4 bedrooms</strong><small>King upstairs with ensuite, queen plus king single in two rooms, and a queen in the studio, per the listing.</small></div>
         <div><span aria-hidden="true">▧</span><strong>Linen</strong><small>Linen is listed. Towels aren’t mentioned, so bring your own and check with the host.</small></div>
@@ -408,7 +408,7 @@ body.dark .form-error{color:#ff9a8f}
         <div><span aria-hidden="true">☼</span><strong>Deck, BBQ &amp; fire pit</strong><small>Front deck, electric/gas BBQ, fire pit, outdoor shower, fenced yard and an outdoor cinema are listed.</small></div>
         <div><span aria-hidden="true">◌</span><strong>Laundry &amp; parking</strong><small>Washer and dryer, three off-street spaces and a drive-through garage. Confirm details before arrival.</small></div>
       </div>
-      <p class="stay-disclaimer">Amenities are from the <a href="https://www.surfcoastrentals.com.au/listings/pomora-family-escape-close-to-beach-golf/" target="_blank" rel="noopener noreferrer">Surf Coast Rentals listing</a> checked 9 Dec 2026, not independently verified. Check-in and check-out times and house rules weren’t shown, so confirm them with the host.</p>
+      <p class="stay-disclaimer">Amenities are from the <a href="https://www.surfcoastrentals.com.au/listings/pomora-family-escape-close-to-beach-golf/" target="_blank" rel="noopener noreferrer">Surf Coast Rentals listing</a> checked 9 Dec 2026, not independently verified. Photos are from the same listing and belong to Surf Coast Rentals. Check-in and check-out times and house rules weren’t shown, so confirm them with the host.</p>
     </div>
   </section>
 
@@ -568,11 +568,18 @@ const SHOP = [
   { title: 'Buy on arrival.', tag: '05 / 27 DECEMBER', cls: '', items: ['Ice', 'Fresh groceries', 'Any forgotten essentials'] }
 ];
 
+// Photos come from the Surf Coast Rentals listing. If one ever stops loading, the page tries
+// photos/house-N.jpg in your repo, then falls back to an illustration.
+const photoUrl = (f, w) => 'https://images.prod.homhero.com.au/' + w + 'x0/0cd3d8fb-0c6b-40ea-b6c3-e205f767242a/listing/317/' + f + '.jpg';
 const GALLERY = [
-  { src: 'photos/house-1.jpg', title: 'The house', alt: 'Exterior of the Pomora Family Escape house.', kind: 'house' },
-  { src: 'photos/house-2.jpg', title: 'Living area', alt: 'Living area with the smart TV.', kind: 'beach' },
-  { src: 'photos/house-3.jpg', title: 'The bedrooms', alt: 'One of the four bedrooms.', kind: 'lookout' },
-  { src: 'photos/house-4.jpg', title: 'Deck and backyard', alt: 'The front deck and fenced backyard.', kind: 'golf' }
+  { f: '8a318aff-76f8-c7dd-4eb5-11ad71431590', local: 'photos/house-1.jpg', title: 'The house', alt: 'Street view of the house with its front deck above the garage.', kind: 'house' },
+  { f: '760ae95d-9138-ba37-d76f-9d0f860da780', local: 'photos/house-2.jpg', title: 'Living area', alt: 'Open living area with the smart TV and a large sofa.', kind: 'beach' },
+  { f: 'd82b21b3-6ce0-0f1c-9d5b-b484a170e536', local: 'photos/house-3.jpg', title: 'Front deck', alt: 'Covered front deck with lounge seating, used as the outdoor cinema.', kind: 'lookout' },
+  { f: '79a08fd8-2233-3e19-fe73-c57ad505629a', local: 'photos/house-4.jpg', title: 'Backyard', alt: 'Fenced backyard with a fire pit, outdoor chairs and the garden studio.', kind: 'golf' },
+  { f: '8a343f86-e8e1-a47f-b642-cb18472af9ff', local: 'photos/house-5.jpg', title: 'Pool table', alt: 'Games room with a pool table.', kind: 'choc' },
+  { f: '107bfa34-9570-1438-633d-033448bda9a4', local: 'photos/house-6.jpg', title: 'Main bedroom', alt: 'Main bedroom with a king bed and a sliding door to the balcony.', kind: 'house' },
+  { f: 'f0cf2e00-76e7-fa63-8735-53bd81330fbd', local: 'photos/house-7.jpg', title: 'Kitchen', alt: 'Kitchen with a gas cooktop, oven and fridge.', kind: 'beach' },
+  { f: '66a2bf74-89d5-59b5-a266-545244c7513f', local: 'photos/house-8.jpg', title: 'Table tennis', alt: 'Garage with a table tennis table.', kind: 'lookout' }
 ];
 
 const PLACES = [
@@ -613,9 +620,12 @@ function scene(kind) {
 // A missing photo swaps to its illustration.
 document.addEventListener('error', function (e) {
   const t = e.target;
-  if (t && t.tagName === 'IMG' && t.dataset.fallback) {
-    t.src = t.dataset.fallback; delete t.dataset.fallback;
-    const fig = t.closest('[data-art-host]'); if (fig) fig.dataset.art = '1';
+  if (t && t.tagName === 'IMG') {
+    if (t.dataset.alt) { t.src = t.dataset.alt; delete t.dataset.alt; }
+    else if (t.dataset.fallback) {
+      t.src = t.dataset.fallback; delete t.dataset.fallback;
+      const fig = t.closest('[data-art-host]'); if (fig) fig.dataset.art = '1';
+    }
   }
 }, true);
 
@@ -857,8 +867,8 @@ function renderNearby() {
 function renderGallery() {
   const g = GALLERY[ui.photo];
   $('#stay-main').setAttribute('data-art-host', ''); $('#stay-main').dataset.art = '';
-  $('#stay-main').innerHTML = '<img src="' + esc(g.src) + '" data-fallback="' + scene(g.kind) + '" alt="' + esc(g.alt) + '"><div class="stay-photo-overlay"><span>YOUR HOME BASE</span><strong>Pomora Family Escape</strong></div><div class="stay-photo-caption" aria-live="polite"><span>' + esc(g.title) + ' <span class="art-tag">· illustration</span></span><span>' + String(ui.photo + 1).padStart(2, '0') + ' / 0' + GALLERY.length + '</span></div>';
-  $('#stay-thumbs').innerHTML = GALLERY.map((x, i) => '<button type="button" class="' + (i === ui.photo ? 'active' : '') + '" data-act="photo" data-i="' + i + '" aria-label="Show ' + esc(x.title) + '" aria-pressed="' + (i === ui.photo) + '"><img src="' + esc(x.src) + '" data-fallback="' + scene(x.kind) + '" alt=""><span>' + esc(x.title) + '</span></button>').join('');
+  $('#stay-main').innerHTML = '<img src="' + esc(photoUrl(g.f, 1280)) + '" data-alt="' + esc(g.local) + '" data-fallback="' + scene(g.kind) + '" alt="' + esc(g.alt) + '"><div class="stay-photo-overlay"><span>YOUR HOME BASE</span><strong>Pomora Family Escape</strong></div><div class="stay-photo-caption" aria-live="polite"><span>' + esc(g.title) + ' <span class="art-tag">· illustration</span></span><span>' + String(ui.photo + 1).padStart(2, '0') + ' / 0' + GALLERY.length + '</span></div>';
+  $('#stay-thumbs').innerHTML = GALLERY.map((x, i) => '<button type="button" class="' + (i === ui.photo ? 'active' : '') + '" data-act="photo" data-i="' + i + '" aria-label="Show ' + esc(x.title) + '" aria-pressed="' + (i === ui.photo) + '"><img src="' + esc(photoUrl(x.f, 600)) + '" data-alt="' + esc(x.local) + '" data-fallback="' + scene(x.kind) + '" alt="" loading="lazy"><span>' + esc(x.title) + '</span></button>').join('');
 }
 
 /* ======================= packing ======================= */
