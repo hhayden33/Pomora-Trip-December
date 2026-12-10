@@ -205,6 +205,14 @@ h3{font-size:30px}h4{font-size:26px}
 .nearby-image{margin:0;position:relative}
 .nearby-image img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
 .nearby-image figcaption{font-size:10px;color:var(--muted);padding:6px 14px}
+.nearby-image figcaption a{text-decoration:underline}
+[data-art="1"] .photo-credit{display:none}
+.nearby-image img{background:var(--sky)}
+.stay-content .side-card{margin-top:22px;padding:22px}
+.bed-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.bed-table th,.bed-table td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bed-table th{font-weight:700;width:44%;padding-right:12px}
+.bed-table tr:last-child th,.bed-table tr:last-child td{border-bottom:0}
 .nearby-detail-body{padding:6px 18px 18px}
 .nearby-detail-body h3{font-size:26px;margin:2px 0 10px}
 .nearby-detail-body ul{margin:0 0 14px;padding-left:18px;font-size:12px}
@@ -401,14 +409,33 @@ body.dark .form-error{color:#ff9a8f}
       <h2>Staying at <em>Pomora.</em></h2>
       <p class="stay-lead">A four-bedroom family house in Torquay, a short walk from White’s Beach, with a big front deck, a fenced backyard and plenty of room for the crew. The listing photos also show a pool table and a table tennis table.</p>
       <div class="amenity-grid">
-        <div><span aria-hidden="true">⌂</span><strong>4 bedrooms</strong><small>King upstairs with ensuite, queen plus king single in two rooms, and a queen in the studio, per the listing.</small></div>
+        <div><span aria-hidden="true">⌂</span><strong>4 bedrooms</strong><small>King upstairs with its own bathroom, a queen, and two tri-bunk rooms. Layout below.</small></div>
         <div><span aria-hidden="true">▧</span><strong>Linen</strong><small>Linen is listed. Towels aren’t mentioned, so bring your own and check with the host.</small></div>
         <div><span aria-hidden="true">♨</span><strong>Equipped kitchen</strong><small>Gas cooktop, oven, microwave, dishwasher, fridge/freezer and a Nespresso pod machine are listed.</small></div>
         <div><span aria-hidden="true">◉</span><strong>Wi-Fi &amp; smart TV</strong><small>Smart TV with streaming (guest login needed) and Wi-Fi are listed. Movie night sorted.</small></div>
         <div><span aria-hidden="true">☼</span><strong>Deck, BBQ &amp; fire pit</strong><small>Front deck, electric/gas BBQ, fire pit, outdoor shower, fenced yard and an outdoor cinema are listed.</small></div>
         <div><span aria-hidden="true">◌</span><strong>Laundry &amp; parking</strong><small>Washer and dryer, three off-street spaces and a drive-through garage. Confirm details before arrival.</small></div>
       </div>
-      <p class="stay-disclaimer">Amenities are from the <a href="https://www.surfcoastrentals.com.au/listings/pomora-family-escape-close-to-beach-golf/" target="_blank" rel="noopener noreferrer">Surf Coast Rentals listing</a> checked 9 Dec 2026, not independently verified. Photos are from the same listing and belong to Surf Coast Rentals. Check-in and check-out times and house rules weren’t shown, so confirm them with the host.</p>
+      <div class="side-card bedding-card">
+        <span class="overline">BEDS AND BATHROOMS</span>
+        <table class="bed-table">
+          <tbody>
+            <tr><th scope="row">Master bedroom (upstairs)</th><td>1 king bed · own bathroom (toilet, shower)</td></tr>
+            <tr><th scope="row">Bedroom 2</th><td>1 queen bed</td></tr>
+            <tr><th scope="row">Bedroom 3</th><td>1 tri-bunk bed</td></tr>
+            <tr><th scope="row">Bedroom 4</th><td>1 tri-bunk bed</td></tr>
+            <tr><th scope="row">Powder room (downstairs)</th><td>Toilet</td></tr>
+            <tr><th scope="row">Family bathroom (downstairs)</th><td>Bath and shower</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="side-card cost-card">
+        <span class="overline">THE ACCOMMODATION BUDGET</span>
+        <div class="summary-row"><span>Total for the stay</span><strong>$3,211</strong></div>
+        <div class="summary-row"><span>Split 12 ways</span><strong>About $268 each</strong></div>
+        <p class="fineprint">Per-person figure is the total divided by 12 and rounded.</p>
+      </div>
+      <p class="stay-disclaimer">Amenities are from the <a href="https://www.surfcoastrentals.com.au/listings/pomora-family-escape-close-to-beach-golf/" target="_blank" rel="noopener noreferrer">Surf Coast Rentals listing</a> checked 9 Dec 2026, not independently verified. Photos are from the same listing and belong to Surf Coast Rentals. The bed and bathroom layout is from the property details and can change, so confirm it with the host. Check-in and check-out times and house rules weren’t shown, so confirm them with the host.</p>
     </div>
   </section>
 
@@ -582,13 +609,18 @@ const GALLERY = [
   { f: '66a2bf74-89d5-59b5-a266-545244c7513f', local: 'photos/house-8.jpg', title: 'Table tennis', alt: 'Garage with a table tennis table.', kind: 'lookout' }
 ];
 
+// Each place can carry a photo: { src, alt, by, href, lic?, pos? }. Without one it shows an illustration.
 const PLACES = [
-  { id: 'stay', name: 'Pomora Family Escape', tag: 'YOUR STAY', bullets: ['Your base in Torquay: four bedrooms, a big front deck and a fenced backyard.', 'The listing shows a kitchen, smart TV, BBQ, fire pit and outdoor cinema.', 'The pin is approximate; use your booking for arrival instructions.'], ...P_HOUSE, source: LISTING, kind: 'house' },
-  { id: 'whites', name: 'White’s Beach', tag: 'BEACH', bullets: ['The closest beach, about 850 m (roughly a 10-minute walk) from the house.', 'Check surf conditions and whether it is patrolled before swimming.', 'Monday is a public holiday, so go early.'], ...P_WHITES, source: LISTING, kind: 'beach' },
+  { id: 'stay', name: 'Pomora Family Escape', tag: 'YOUR STAY', bullets: ['Your base in Torquay: four bedrooms, a big front deck and a fenced backyard.', 'The listing shows a kitchen, smart TV, BBQ, fire pit and outdoor cinema.', 'The pin is approximate; use your booking for arrival instructions.'], ...P_HOUSE, source: LISTING, kind: 'house',
+    photo: { src: photoUrl('8a318aff-76f8-c7dd-4eb5-11ad71431590', 1280), local: 'photos/house-1.jpg', alt: 'Street view of the house with its front deck above the garage.', by: 'Surf Coast Rentals', href: LISTING, pos: 'center 30%' } },
+  { id: 'whites', name: 'White’s Beach', tag: 'BEACH', bullets: ['The closest beach, about 850 m (roughly a 10-minute walk) from the house.', 'Check surf conditions and whether it is patrolled before swimming.', 'Monday is a public holiday, so go early.'], ...P_WHITES, source: LISTING, kind: 'beach',
+    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Whites_Beach.jpg/960px-Whites_Beach.jpg', alt: 'Dunes and the ocean at White’s Beach, Torquay, in low afternoon sun.', by: '1geel0ng1', lic: 'CC BY 4.0', href: 'https://commons.wikimedia.org/wiki/File:Whites_Beach.jpg', pos: 'center 62%' } },
   { id: 'rocky', name: 'Rocky Point Lookout', tag: 'LOOKOUT', bullets: ['A lookout on the Torquay and Jan Juc border, reached by a short walk.', 'The walk from the Surf Beach car park follows the Surf Coast Walk.', 'Check access and parking before setting off.'], lat: -38.34509, lng: 144.31831, nav: 'Rocky Point Lookout, Jan Juc VIC', source: 'https://visitgreatoceanroad.org.au/attractions/rocky-point-lookout/', kind: 'lookout' },
   { id: 'bird', name: 'Bird Rock Lookout', tag: 'LOOKOUT', bullets: ['On your list for Monday: a coastal lookout at Jan Juc on the Surf Coast Walk.', 'Check parking and access when you arrive.', 'Bring water; it will be busy on a public holiday.'], ...P_BIRD, source: 'https://walkingmaps.com.au/walk/3120', kind: 'lookout' },
-  { id: 'choc', name: 'The Chocolateries', tag: 'CAFÉ AND CHOCOLATE', bullets: ['At 1200 Great Ocean Road, Bellbrae, between Torquay and Anglesea.', 'Listings show open daily 9 am to 5 pm except Christmas Day.', 'Lunch and chocolate in one stop.'], ...P_CHOC, source: 'https://www.gorci.com.au', kind: 'choc' },
-  { id: 'golf', name: 'Anglesea Golf Club', tag: 'DRIVING RANGE', bullets: ['The driving range is open to non-members, with range balls paid by card.', 'About 20–30 minutes from Torquay along the Great Ocean Road.', 'Call to confirm range hours before you go.'], ...P_GOLF, source: 'https://www.angleseagolfclub.com.au/cms/golf/driving-range/', kind: 'golf' }
+  { id: 'choc', name: 'The Chocolateries', tag: 'CAFÉ AND CHOCOLATE', bullets: ['At 1200 Great Ocean Road, Bellbrae, between Torquay and Anglesea.', 'Listings show open daily 9 am to 5 pm except Christmas Day.', 'Lunch and chocolate in one stop.'], ...P_CHOC, source: 'https://www.gorci.com.au', kind: 'choc',
+    photo: { src: 'https://www.gorci.com.au/wp-content/uploads/2025/09/gorci.jpeg', alt: 'Tubs of chocolate-coated treats scattered with chocolate beans on a pink table.', by: 'The Chocolateries', href: 'https://www.gorci.com.au' } },
+  { id: 'golf', name: 'Anglesea Golf Club', tag: 'DRIVING RANGE', bullets: ['The driving range is open to non-members, with range balls paid by card.', 'About 20–30 minutes from Torquay along the Great Ocean Road.', 'Call to confirm range hours before you go.'], ...P_GOLF, source: 'https://www.angleseagolfclub.com.au/cms/golf/driving-range/', kind: 'golf',
+    photo: { src: 'https://www.angleseagolfclub.com.au/cms/wp-content/uploads/2026/07/Jul-2-2026-04_31_16-PM.png', alt: 'Golfers hitting balls on the Anglesea Golf Club driving range under gum trees.', by: 'Anglesea Golf Club', href: 'https://www.angleseagolfclub.com.au/cms/golf/driving-range/', pos: 'center 80%' } }
 ];
 
 /* ======================= helpers ======================= */
@@ -857,10 +889,16 @@ function selectPlace(p, fromMap) {
   ui.near = p; renderNearby();
   if (M.near) { M.nearMarkers.forEach((m, i) => { const el = m.getElement(); const s = el && el.querySelector('.nearby-marker'); if (s) s.classList.toggle('is-selected', PLACES[i].id === p.id); }); M.near.flyTo([p.lat, p.lng], Math.max(M.near.getZoom(), 13), { animate: !reduced(), duration: .8 }); }
 }
+function nearbyFigure(p) {
+  const ph = p.photo;
+  if (!ph) return '<figure class="nearby-image" data-art-host data-art="1"><img src="' + scene(p.kind) + '" alt="Illustration of ' + esc(p.name) + '"><figcaption>Illustration · not a photo of the place</figcaption></figure>';
+  // A photo that fails to load swaps to the illustration (see the error handler) and the credit swaps to a note.
+  return '<figure class="nearby-image" data-art-host><img src="' + esc(ph.src) + '"' + (ph.local ? ' data-alt="' + esc(ph.local) + '"' : '') + ' data-fallback="' + scene(p.kind) + '" alt="' + esc(ph.alt) + '"' + (ph.pos ? ' style="object-position:' + esc(ph.pos) + '"' : '') + '><figcaption><span class="photo-credit">' + ext(ph.href, 'Photo: ' + esc(ph.by) + (ph.lic ? ' · ' + esc(ph.lic) : '') + ' ↗') + '</span><span class="art-tag">Illustration · not a photo of the place</span></figcaption></figure>';
+}
 function renderNearby() {
   const p = ui.near, i = PLACES.indexOf(p);
   $('#near-list').innerHTML = PLACES.map((x, k) => '<button type="button" class="nearby-place' + (x.id === p.id ? ' active' : '') + '" data-act="place" data-id="' + x.id + '" aria-pressed="' + (x.id === p.id) + '"><span>' + (k === 0 ? '⌂' : String(k).padStart(2, '0')) + '</span><span><small>' + esc(x.tag) + '</small><strong>' + esc(x.name) + '</strong></span><span aria-hidden="true">↗</span></button>').join('');
-  $('#near-detail').innerHTML = '<figure class="nearby-image" data-art-host data-art="1"><img src="' + scene(p.kind) + '" alt="Illustration of ' + esc(p.name) + '"><figcaption>Illustration · not a photo of the place</figcaption></figure><div class="nearby-detail-body"><span class="overline">' + esc(p.tag) + '</span><h3>' + esc(p.name) + '</h3><ul>' + p.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul><div class="nearby-links">' + ext(navUrl(p), 'Navigate ↗') + ext(p.source, 'More information ↗') + '</div></div>';
+  $('#near-detail').innerHTML = nearbyFigure(p) + '<div class="nearby-detail-body"><span class="overline">' + esc(p.tag) + '</span><h3>' + esc(p.name) + '</h3><ul>' + p.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul><div class="nearby-links">' + ext(navUrl(p), 'Navigate ↗') + ext(p.source, 'More information ↗') + '</div></div>';
 }
 
 /* ======================= stay gallery ======================= */
