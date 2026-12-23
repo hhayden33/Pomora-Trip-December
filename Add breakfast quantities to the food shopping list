@@ -620,7 +620,7 @@ const PACK_PERSONAL = ['2–3 outfits (1 nice one for Totti’s)', 'Swim shorts'
 const PACK_GROUP = ['Portable speaker', 'Playing cards / board games', 'Foopy', 'Esky (if someone has one)', 'Sunscreen', 'Electrolytes', 'BBQ utensils', 'Torch'];
 const SHOP = [
   { title: 'Drinks shopping.', tag: '03 / 26 DECEMBER', cls: 'accent-panel', items: ['20 pack Hard Rated'] },
-  { title: 'Food shopping.', tag: '04 / 26 DECEMBER', cls: 'sand-panel', items: ['Steaks (2.7–3.2 kg for 9)', 'Butter and garlic', 'Eggs', 'Cheese kransky', 'Bacon', 'Bread', 'Chips and snacks', 'Sauces'] },
+  { title: 'Food shopping.', tag: '04 / 26 DECEMBER', cls: 'sand-panel', items: ['Steaks (2.7–3.2 kg for 9)', 'Butter and garlic', 'Eggs (5 dozen, 3 each for Mon and Tue)', 'Cheese kransky (about 30, 1–2 each)', 'Bacon (about 2 kg, 3 rashers each)', 'Bread (4 loaves, about 3 slices each)', 'Chips and snacks', 'Sauces'] },
   { title: 'Buy on arrival.', tag: '05 / 27 DECEMBER', cls: '', items: ['Ice', 'Fresh groceries', 'Extra toilet paper', 'Any forgotten essentials'] }
 ];
 
